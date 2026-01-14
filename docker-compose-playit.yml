@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  minecraft:
+    image: itzg/minecraft-server:latest
+    container_name: minecraft-server
+    ports:
+      - "25565:25565"
+    environment:
+      EULA: "TRUE"
+      TYPE: "VANILLA"
+      VERSION: "LATEST"
+      MEMORY: "8G"
+      DIFFICULTY: "hard"
+      MODE: "survival"
+      MAX_PLAYERS: "20"
+      MOTD: "Prueba"
+      ONLINE_MODE: "TRUE"
+      OPS: ""
+      WHITELIST: ""
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+
+  # Servicio de túnel con playit.gg
+  playit:
+    image: ghcr.io/playit-cloud/playit-agent:latest
+    container_name: playit-tunnel
+    restart: unless-stopped
+    environment:
+      # La primera vez te dará un link para configurar
+      PLAYIT_SECRET: ""
+    volumes:
+      - ./playit:/root/.config/playit
+    depends_on:
+      - minecraft

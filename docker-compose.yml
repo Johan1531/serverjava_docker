@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  minecraft:
+    image: itzg/minecraft-server:latest
+    container_name: minecraft-server
+    ports:
+      - "25565:25565"  # Puerto
+    environment:
+      EULA: "TRUE"  # Acepta el EULA de Minecraft
+      TYPE: "VANILLA"  # Tipo de servidor
+      VERSION: "LATEST"  # Versión
+      MEMORY: "8G"  # RAM
+      DIFFICULTY: "hard"  # (peaceful, easy, normal, hard)
+      MODE: "survival"  # (survival, creative, adventure)
+      MAX_PLAYERS: "20"  
+      MOTD: "Prueba"  # Mensaje del servidor
+      ONLINE_MODE: "FALSE"  # Autenticación con cuentas de Minecraft
+      OPS: ""  # Lista de operadores (usernames separados por comas)
+      WHITELIST: ""  # Lista blanca (usernames separados por comas)
+    volumes:
+      - ./data:/data  # Persiste los datos del servidor
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
