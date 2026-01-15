@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  minecraft:
+    image: itzg/minecraft-server:java17
+    container_name: minecraft-server
+    ports:
+      - "25565:25565"  # Puerto
+    environment:
+      EULA: "TRUE"  # Acepta el EULA de Minecraft
+      TYPE: "FABRIC"  # Tipo de servidor
+      VERSION: "1.20.1"  # Versión (Cobblemon soporta 1.20.1)
+      VERSION_JAVA: "17"  # Java 17 para compatibilidad con Cobblemon
+      MEMORY: "8G"  # RAM
+      DIFFICULTY: "hard"  # (peaceful, easy, normal, hard)
+      MODE: "survival"  # (survival, creative, adventure)
+      MAX_PLAYERS: "20"  
+      MOTD: "Cobblemon Server"  # Mensaje del servidor
+      ONLINE_MODE: "FALSE"  # Autenticación con cuentas de Minecraft
+      OPS: ""  # Lista de operadores (usernames separados por comas)
+      WHITELIST: ""  # Lista blanca (usernames separados por comas)
+    volumes:
+      - ./data:/data  # Persiste los datos del servidor
+    restart: unless-stopped
+    stdin_open: true
+    tty: true

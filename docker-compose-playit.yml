@@ -14,7 +14,7 @@ services:
       DIFFICULTY: "hard"
       MODE: "survival"
       MAX_PLAYERS: "20"
-      MOTD: "Prueba"
+      MOTD: "Server Cobblemon - Test"
       ONLINE_MODE: "TRUE"
       OPS: ""
       WHITELIST: ""
