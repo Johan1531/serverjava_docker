@@ -2,15 +2,15 @@ version: '3.8'
 
 services:
   minecraft:
-    image: itzg/minecraft-server:java17
+    image: itzg/minecraft-server:java21
     container_name: minecraft-server
     ports:
       - "25565:25565"  # Puerto
     environment:
       EULA: "TRUE"  # Acepta el EULA de Minecraft
       TYPE: "FABRIC"  # Tipo de servidor
-      VERSION: "1.20.1"  # Versión (Cobblemon soporta 1.20.1)
-      VERSION_JAVA: "17"  # Java 17 para compatibilidad con Cobblemon
+      VERSION: "1.21.1"  # Versión actualizada a 1.21.1
+      VERSION_JAVA: "21"  # Java 21 para 1.21.1
       MEMORY: "8G"  # RAM
       DIFFICULTY: "hard"  # (peaceful, easy, normal, hard)
       MODE: "survival"  # (survival, creative, adventure)
